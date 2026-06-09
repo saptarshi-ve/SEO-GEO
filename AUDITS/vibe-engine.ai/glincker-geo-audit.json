@@ -1,0 +1,658 @@
+{
+  "url": "https://vibe-engine.ai",
+  "score": 95,
+  "grade": "A",
+  "categories": [
+    {
+      "name": "AI Discoverability",
+      "slug": "discoverability",
+      "maxPoints": 40,
+      "score": 40,
+      "rules": [
+        {
+          "id": "R01",
+          "name": "llms.txt Exists",
+          "description": "Check for /llms.txt file that helps AI systems understand your site",
+          "category": "discoverability",
+          "status": "pass",
+          "score": 10,
+          "maxScore": 10,
+          "message": "/llms.txt found with valid markdown structure"
+        },
+        {
+          "id": "R02",
+          "name": "robots.txt AI Crawler Rules",
+          "description": "Check if robots.txt has explicit rules for AI crawlers",
+          "category": "discoverability",
+          "status": "pass",
+          "score": 10,
+          "maxScore": 10,
+          "message": "robots.txt has rules for 5 AI crawler(s)",
+          "details": {
+            "foundBots": [
+              "GPTBot",
+              "PerplexityBot",
+              "Google-Extended",
+              "anthropic-ai",
+              "ChatGPT-User"
+            ]
+          }
+        },
+        {
+          "id": "R03",
+          "name": "Sitemap.xml Exists",
+          "description": "Check for XML sitemap for AI crawler discovery",
+          "category": "discoverability",
+          "status": "pass",
+          "score": 10,
+          "maxScore": 10,
+          "message": "Valid XML sitemap found",
+          "details": {
+            "sitemapInRobots": true
+          }
+        },
+        {
+          "id": "R18",
+          "name": "RSS/Atom Feed Detection",
+          "description": "Check for discoverable RSS or Atom feed links in HTML head",
+          "category": "discoverability",
+          "status": "pass",
+          "score": 5,
+          "maxScore": 5,
+          "message": "Feed link(s) found: RSS (1)",
+          "details": {
+            "rssFeeds": [
+              "/feed.xml"
+            ],
+            "atomFeeds": []
+          }
+        },
+        {
+          "id": "R19",
+          "name": "llms.txt Content Quality",
+          "description": "Analyze the quality and completeness of llms.txt content",
+          "category": "discoverability",
+          "status": "pass",
+          "score": 5,
+          "maxScore": 5,
+          "message": "High-quality llms.txt (5/5 signals): H1 heading, sufficient length, contains links, multiple sections, descriptive content",
+          "details": {
+            "qualityScore": 5,
+            "signals": [
+              "H1 heading",
+              "sufficient length",
+              "contains links",
+              "multiple sections",
+              "descriptive content"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Structured Data",
+      "slug": "structured-data",
+      "maxPoints": 35,
+      "score": 33,
+      "rules": [
+        {
+          "id": "R04",
+          "name": "JSON-LD Schema.org Markup",
+          "description": "Check for structured data using JSON-LD format",
+          "category": "structured-data",
+          "status": "pass",
+          "score": 10,
+          "maxScore": 10,
+          "message": "JSON-LD found: Organization, WebSite, WebPage, BreadcrumbList, SoftwareApplication, FAQPage",
+          "details": {
+            "types": [
+              "Organization",
+              "WebSite",
+              "WebPage",
+              "BreadcrumbList",
+              "SoftwareApplication",
+              "FAQPage"
+            ]
+          }
+        },
+        {
+          "id": "R05",
+          "name": "OpenGraph Tags",
+          "description": "Check for core OpenGraph meta tags (title, description, image, type)",
+          "category": "structured-data",
+          "status": "warn",
+          "score": 8,
+          "maxScore": 10,
+          "message": "Missing OpenGraph tags: og:image",
+          "recommendation": "Add missing tags: og:image",
+          "details": {
+            "found": [
+              "og:title",
+              "og:description",
+              "og:type"
+            ],
+            "missing": [
+              "og:image"
+            ]
+          }
+        },
+        {
+          "id": "R06",
+          "name": "Meta Description",
+          "description": "Check for meta description tag with appropriate length",
+          "category": "structured-data",
+          "status": "pass",
+          "score": 5,
+          "maxScore": 5,
+          "message": "Meta description present (133 chars)",
+          "details": {
+            "length": 133
+          }
+        },
+        {
+          "id": "R07",
+          "name": "Canonical URL",
+          "description": "Check for link rel=canonical with absolute URL",
+          "category": "structured-data",
+          "status": "pass",
+          "score": 5,
+          "maxScore": 5,
+          "message": "Canonical URL present",
+          "details": {
+            "canonical": "https://vibe-engine.ai"
+          }
+        },
+        {
+          "id": "R17",
+          "name": "Identity Schema Detection",
+          "description": "Check for Organization, Person, or LocalBusiness schema in JSON-LD",
+          "category": "structured-data",
+          "status": "pass",
+          "score": 5,
+          "maxScore": 5,
+          "message": "Identity schema found: Organization",
+          "details": {
+            "types": [
+              "Organization"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "slug": "content-quality",
+      "maxPoints": 38,
+      "score": 33,
+      "rules": [
+        {
+          "id": "R08",
+          "name": "Heading Hierarchy",
+          "description": "Check for proper heading structure (single H1, no skipped levels)",
+          "category": "content-quality",
+          "status": "warn",
+          "score": 5,
+          "maxScore": 10,
+          "message": "Skipped from H2 to H4",
+          "recommendation": "Fix heading hierarchy: use a single H1 and don't skip levels (e.g., H1 → H3 without H2).",
+          "details": {
+            "h1Count": 1,
+            "totalHeadings": 25,
+            "issues": [
+              "Skipped from H2 to H4"
+            ]
+          }
+        },
+        {
+          "id": "R09",
+          "name": "Content Accessibility (SSR)",
+          "description": "Check if meaningful content is available in initial HTML without JavaScript",
+          "category": "content-quality",
+          "status": "pass",
+          "score": 10,
+          "maxScore": 10,
+          "message": "Good server-rendered content (5013 chars)",
+          "details": {
+            "textLength": 5013
+          }
+        },
+        {
+          "id": "R10",
+          "name": "FAQ Content Detection",
+          "description": "Check for FAQ content and corresponding FAQ schema markup",
+          "category": "content-quality",
+          "status": "pass",
+          "score": 5,
+          "maxScore": 5,
+          "message": "FAQ content with FAQPage schema markup detected"
+        },
+        {
+          "id": "R13",
+          "name": "Language Tag",
+          "description": "Check for lang attribute on <html> element for accessibility and i18n",
+          "category": "content-quality",
+          "status": "pass",
+          "score": 3,
+          "maxScore": 3,
+          "message": "Valid lang attribute: \"en\"",
+          "details": {
+            "langCode": "en"
+          }
+        },
+        {
+          "id": "R15",
+          "name": "Image Alt Text Coverage",
+          "description": "Check that images have descriptive alt text for accessibility and AI parsing",
+          "category": "content-quality",
+          "status": "pass",
+          "score": 5,
+          "maxScore": 5,
+          "message": "1 of 1 images have alt text (100%)",
+          "details": {
+            "totalImages": 1,
+            "imagesWithAlt": 1,
+            "percentage": 100
+          }
+        },
+        {
+          "id": "R16",
+          "name": "Semantic HTML",
+          "description": "Check for semantic HTML5 elements (main, article, section, nav, etc.)",
+          "category": "content-quality",
+          "status": "pass",
+          "score": 5,
+          "maxScore": 5,
+          "message": "Good use of semantic HTML: footer, main, nav, section",
+          "details": {
+            "semanticElements": [
+              "main",
+              "section",
+              "nav",
+              "footer"
+            ],
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Technical AI-Readiness",
+      "slug": "technical",
+      "maxPoints": 21,
+      "score": 21,
+      "rules": [
+        {
+          "id": "R11",
+          "name": "Response Time",
+          "description": "Check Time to First Byte (TTFB) — AI crawlers have strict timeouts",
+          "category": "technical",
+          "status": "pass",
+          "score": 10,
+          "maxScore": 10,
+          "message": "Fast TTFB: 179ms",
+          "details": {
+            "ttfb": 179
+          }
+        },
+        {
+          "id": "R12",
+          "name": "Content-Type & Encoding",
+          "description": "Verify proper content-type header and compression",
+          "category": "technical",
+          "status": "pass",
+          "score": 5,
+          "maxScore": 5,
+          "message": "Proper content-type with compression",
+          "details": {
+            "contentType": "text/html; charset=utf-8",
+            "encoding": "br"
+          }
+        },
+        {
+          "id": "R14",
+          "name": "HTTPS Enforcement",
+          "description": "Verify that the page is served over secure HTTPS",
+          "category": "technical",
+          "status": "pass",
+          "score": 3,
+          "maxScore": 3,
+          "message": "Page is served over HTTPS",
+          "details": {
+            "protocol": "https"
+          }
+        },
+        {
+          "id": "R20",
+          "name": "Mobile Viewport Meta Tag",
+          "description": "Check for proper viewport meta tag for mobile responsiveness",
+          "category": "technical",
+          "status": "pass",
+          "score": 3,
+          "maxScore": 3,
+          "message": "Viewport meta tag properly configured",
+          "details": {
+            "content": "width=device-width, initial-scale=1, maximum-scale=5"
+          }
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R01",
+      "name": "llms.txt Exists",
+      "description": "Check for /llms.txt file that helps AI systems understand your site",
+      "category": "discoverability",
+      "status": "pass",
+      "score": 10,
+      "maxScore": 10,
+      "message": "/llms.txt found with valid markdown structure"
+    },
+    {
+      "id": "R02",
+      "name": "robots.txt AI Crawler Rules",
+      "description": "Check if robots.txt has explicit rules for AI crawlers",
+      "category": "discoverability",
+      "status": "pass",
+      "score": 10,
+      "maxScore": 10,
+      "message": "robots.txt has rules for 5 AI crawler(s)",
+      "details": {
+        "foundBots": [
+          "GPTBot",
+          "PerplexityBot",
+          "Google-Extended",
+          "anthropic-ai",
+          "ChatGPT-User"
+        ]
+      }
+    },
+    {
+      "id": "R03",
+      "name": "Sitemap.xml Exists",
+      "description": "Check for XML sitemap for AI crawler discovery",
+      "category": "discoverability",
+      "status": "pass",
+      "score": 10,
+      "maxScore": 10,
+      "message": "Valid XML sitemap found",
+      "details": {
+        "sitemapInRobots": true
+      }
+    },
+    {
+      "id": "R18",
+      "name": "RSS/Atom Feed Detection",
+      "description": "Check for discoverable RSS or Atom feed links in HTML head",
+      "category": "discoverability",
+      "status": "pass",
+      "score": 5,
+      "maxScore": 5,
+      "message": "Feed link(s) found: RSS (1)",
+      "details": {
+        "rssFeeds": [
+          "/feed.xml"
+        ],
+        "atomFeeds": []
+      }
+    },
+    {
+      "id": "R19",
+      "name": "llms.txt Content Quality",
+      "description": "Analyze the quality and completeness of llms.txt content",
+      "category": "discoverability",
+      "status": "pass",
+      "score": 5,
+      "maxScore": 5,
+      "message": "High-quality llms.txt (5/5 signals): H1 heading, sufficient length, contains links, multiple sections, descriptive content",
+      "details": {
+        "qualityScore": 5,
+        "signals": [
+          "H1 heading",
+          "sufficient length",
+          "contains links",
+          "multiple sections",
+          "descriptive content"
+        ]
+      }
+    },
+    {
+      "id": "R04",
+      "name": "JSON-LD Schema.org Markup",
+      "description": "Check for structured data using JSON-LD format",
+      "category": "structured-data",
+      "status": "pass",
+      "score": 10,
+      "maxScore": 10,
+      "message": "JSON-LD found: Organization, WebSite, WebPage, BreadcrumbList, SoftwareApplication, FAQPage",
+      "details": {
+        "types": [
+          "Organization",
+          "WebSite",
+          "WebPage",
+          "BreadcrumbList",
+          "SoftwareApplication",
+          "FAQPage"
+        ]
+      }
+    },
+    {
+      "id": "R05",
+      "name": "OpenGraph Tags",
+      "description": "Check for core OpenGraph meta tags (title, description, image, type)",
+      "category": "structured-data",
+      "status": "warn",
+      "score": 8,
+      "maxScore": 10,
+      "message": "Missing OpenGraph tags: og:image",
+      "recommendation": "Add missing tags: og:image",
+      "details": {
+        "found": [
+          "og:title",
+          "og:description",
+          "og:type"
+        ],
+        "missing": [
+          "og:image"
+        ]
+      }
+    },
+    {
+      "id": "R06",
+      "name": "Meta Description",
+      "description": "Check for meta description tag with appropriate length",
+      "category": "structured-data",
+      "status": "pass",
+      "score": 5,
+      "maxScore": 5,
+      "message": "Meta description present (133 chars)",
+      "details": {
+        "length": 133
+      }
+    },
+    {
+      "id": "R07",
+      "name": "Canonical URL",
+      "description": "Check for link rel=canonical with absolute URL",
+      "category": "structured-data",
+      "status": "pass",
+      "score": 5,
+      "maxScore": 5,
+      "message": "Canonical URL present",
+      "details": {
+        "canonical": "https://vibe-engine.ai"
+      }
+    },
+    {
+      "id": "R17",
+      "name": "Identity Schema Detection",
+      "description": "Check for Organization, Person, or LocalBusiness schema in JSON-LD",
+      "category": "structured-data",
+      "status": "pass",
+      "score": 5,
+      "maxScore": 5,
+      "message": "Identity schema found: Organization",
+      "details": {
+        "types": [
+          "Organization"
+        ]
+      }
+    },
+    {
+      "id": "R08",
+      "name": "Heading Hierarchy",
+      "description": "Check for proper heading structure (single H1, no skipped levels)",
+      "category": "content-quality",
+      "status": "warn",
+      "score": 5,
+      "maxScore": 10,
+      "message": "Skipped from H2 to H4",
+      "recommendation": "Fix heading hierarchy: use a single H1 and don't skip levels (e.g., H1 → H3 without H2).",
+      "details": {
+        "h1Count": 1,
+        "totalHeadings": 25,
+        "issues": [
+          "Skipped from H2 to H4"
+        ]
+      }
+    },
+    {
+      "id": "R09",
+      "name": "Content Accessibility (SSR)",
+      "description": "Check if meaningful content is available in initial HTML without JavaScript",
+      "category": "content-quality",
+      "status": "pass",
+      "score": 10,
+      "maxScore": 10,
+      "message": "Good server-rendered content (5013 chars)",
+      "details": {
+        "textLength": 5013
+      }
+    },
+    {
+      "id": "R10",
+      "name": "FAQ Content Detection",
+      "description": "Check for FAQ content and corresponding FAQ schema markup",
+      "category": "content-quality",
+      "status": "pass",
+      "score": 5,
+      "maxScore": 5,
+      "message": "FAQ content with FAQPage schema markup detected"
+    },
+    {
+      "id": "R13",
+      "name": "Language Tag",
+      "description": "Check for lang attribute on <html> element for accessibility and i18n",
+      "category": "content-quality",
+      "status": "pass",
+      "score": 3,
+      "maxScore": 3,
+      "message": "Valid lang attribute: \"en\"",
+      "details": {
+        "langCode": "en"
+      }
+    },
+    {
+      "id": "R15",
+      "name": "Image Alt Text Coverage",
+      "description": "Check that images have descriptive alt text for accessibility and AI parsing",
+      "category": "content-quality",
+      "status": "pass",
+      "score": 5,
+      "maxScore": 5,
+      "message": "1 of 1 images have alt text (100%)",
+      "details": {
+        "totalImages": 1,
+        "imagesWithAlt": 1,
+        "percentage": 100
+      }
+    },
+    {
+      "id": "R16",
+      "name": "Semantic HTML",
+      "description": "Check for semantic HTML5 elements (main, article, section, nav, etc.)",
+      "category": "content-quality",
+      "status": "pass",
+      "score": 5,
+      "maxScore": 5,
+      "message": "Good use of semantic HTML: footer, main, nav, section",
+      "details": {
+        "semanticElements": [
+          "main",
+          "section",
+          "nav",
+          "footer"
+        ],
+        "count": 4
+      }
+    },
+    {
+      "id": "R11",
+      "name": "Response Time",
+      "description": "Check Time to First Byte (TTFB) — AI crawlers have strict timeouts",
+      "category": "technical",
+      "status": "pass",
+      "score": 10,
+      "maxScore": 10,
+      "message": "Fast TTFB: 179ms",
+      "details": {
+        "ttfb": 179
+      }
+    },
+    {
+      "id": "R12",
+      "name": "Content-Type & Encoding",
+      "description": "Verify proper content-type header and compression",
+      "category": "technical",
+      "status": "pass",
+      "score": 5,
+      "maxScore": 5,
+      "message": "Proper content-type with compression",
+      "details": {
+        "contentType": "text/html; charset=utf-8",
+        "encoding": "br"
+      }
+    },
+    {
+      "id": "R14",
+      "name": "HTTPS Enforcement",
+      "description": "Verify that the page is served over secure HTTPS",
+      "category": "technical",
+      "status": "pass",
+      "score": 3,
+      "maxScore": 3,
+      "message": "Page is served over HTTPS",
+      "details": {
+        "protocol": "https"
+      }
+    },
+    {
+      "id": "R20",
+      "name": "Mobile Viewport Meta Tag",
+      "description": "Check for proper viewport meta tag for mobile responsiveness",
+      "category": "technical",
+      "status": "pass",
+      "score": 3,
+      "maxScore": 3,
+      "message": "Viewport meta tag properly configured",
+      "details": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5"
+      }
+    }
+  ],
+  "recommendations": [
+    {
+      "rule": "R08",
+      "message": "Fix heading hierarchy: use a single H1 and don't skip levels (e.g., H1 → H3 without H2).",
+      "impact": 5
+    },
+    {
+      "rule": "R05",
+      "message": "Add missing tags: og:image",
+      "impact": 2
+    }
+  ],
+  "timestamp": "2026-06-09T13:43:51.635Z",
+  "duration": 512,
+  "version": "0.1.0"
+}

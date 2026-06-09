@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO/GEO Audit Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background: #f9fafb;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+
+        header {
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .meta {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .score-card {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+        }
+
+        .score-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .score-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #f97316;
+        }
+
+        .score-grade {
+            font-size: 18px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .score-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .score-details h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .score-details p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .section {
+            margin-bottom: 32px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #374151;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        .card {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .card-score {
+            font-size: 18px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 6px;
+            background: white;
+        }
+
+        .score-excellent { color: #10b981; }
+        .score-good { color: #22c55e; }
+        .score-fair { color: #eab308; }
+        .score-poor { color: #f97316; }
+        .score-critical { color: #ef4444; }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        li:before {
+            content: "•";
+            position: absolute;
+            left: 8px;
+            color: #6b7280;
+        }
+
+        .success-item:before { content: "✅"; }
+        .critical-item:before { content: "🚨"; color: #ef4444; }
+        .high-item:before { content: "⚠️"; color: #f97316; }
+        .medium-item:before { content: "📋"; color: #eab308; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success { background: #d1fae5; color: #065f46; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+
+        footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 2px solid #e5e7eb;
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SEO/GEO Audit Report</h1>
+            <div class="meta">
+                <strong>File:</strong> AUDITS\vibe-engine.ai\homepage.html<br>
+                <strong>Generated:</strong> 2026-06-09T19:15:33.274640
+            </div>
+        </header>
+
+        <div class="score-card">
+            <div class="score-circle">
+                <div class="score-number">68</div>
+                <div class="score-grade">C</div>
+            </div>
+            <div class="score-details">
+                <h2>Poor SEO/GEO Performance</h2>
+                <p>Your content has been analyzed across metadata, keywords, entities, and schema markup. Review the recommendations below to improve visibility in traditional search engines and AI platforms.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>✅ What's Working Well</h2>
+            <ul>
+                <li class='success-item'>✅ Found 6 organization entities</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🚨 Critical Issues (Fix Immediately)</h2>
+            <ul>
+                <li class='critical-item'>Add credentials to author name (MD, PhD, etc.) for 40% citation boost</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Metadata Validation</h2>
+        </div>
+
+        <div class="section">
+            <h2>Keyword Analysis</h2>
+
+            <div class="card">
+                <p>
+                    <strong>Total Words:</strong> 929 |
+                    <strong>Primary Keywords:</strong> 10 |
+                    <strong>Long-tail:</strong> 10 |
+                    <strong>Questions:</strong> 15 |
+                    <strong>Voice Ready:</strong> 13
+                </p>
+            </div>
+
+            <h3>Top Primary Keywords</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Keyword</th>
+                        <th>Type</th>
+                        <th>Frequency</th>
+                        <th>Density</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>x27</strong></td>
+                        <td><span class="badge badge-success">1-gram</span></td>
+                        <td>6</td>
+                        <td>0.65%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>revenue</strong></td>
+                        <td><span class="badge badge-success">1-gram</span></td>
+                        <td>5</td>
+                        <td>0.54%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>see</strong></td>
+                        <td><span class="badge badge-success">1-gram</span></td>
+                        <td>3</td>
+                        <td>0.32%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>business</strong></td>
+                        <td><span class="badge badge-success">1-gram</span></td>
+                        <td>3</td>
+                        <td>0.32%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>vibe engine</strong></td>
+                        <td><span class="badge badge-success">2-gram</span></td>
+                        <td>2</td>
+                        <td>0.43%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>engine search</strong></td>
+                        <td><span class="badge badge-success">2-gram</span></td>
+                        <td>2</td>
+                        <td>0.43%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>search visibility</strong></td>
+                        <td><span class="badge badge-success">2-gram</span></td>
+                        <td>2</td>
+                        <td>0.43%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>visibility platform</strong></td>
+                        <td><span class="badge badge-success">2-gram</span></td>
+                        <td>2</td>
+                        <td>0.43%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>x27 see</strong></td>
+                        <td><span class="badge badge-success">2-gram</span></td>
+                        <td>2</td>
+                        <td>0.43%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>vibe</strong></td>
+                        <td><span class="badge badge-success">1-gram</span></td>
+                        <td>2</td>
+                        <td>0.22%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Entity Analysis (Knowledge Graph)</h2>
+
+            <div class="card">
+                <p>
+                    <strong>Persons:</strong> 1 (0 with credentials) |
+                    <strong>Organizations:</strong> 6 |
+                    <strong>Places:</strong> 0 |
+                    <span class="badge badge-success">Knowledge Graph: Ready</span>
+                </p>
+            </div>
+<h3>Persons Identified</h3><ul><li><strong>tracking AI citations</strong> - author</li></ul><h3>Organizations Identified</h3><ul><li><strong>our SEO agency</strong> - named_organization</li><li><strong>We already have an SEO agency</strong> - named_organization</li><li><strong>You already have an SEO agency</strong> - named_organization</li><li><strong>show you what your SEO agency</strong> - named_organization</li><li><strong>it to your team or agency</strong> - named_organization</li></ul>        </div>
+
+        <div class="section">
+            <h2>Schema Markup</h2>
+
+            <div class="card">
+                <p><span class="badge badge-danger">No JSON-LD schema found</span></p>
+                <p><strong>Recommendation:</strong> Add FAQ schema (highest AI citation probability)</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Priority Action Items</h2>
+<h3>🚨 Critical (Do Now)</h3><ul><li class='critical-item'>Add credentials to author name (MD, PhD, etc.) for 40% citation boost</li></ul>        </div>
+
+        <footer>
+            <p>Report generated by <strong>SEO/GEO Optimizer</strong> • Claude Skills</p>
+        </footer>
+    </div>
+</body>
+</html>

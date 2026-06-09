@@ -1,0 +1,678 @@
+{
+  "file": "AUDITS\\vibe-engine.ai\\homepage.html",
+  "timestamp": "2026-06-09T19:15:33.274640",
+  "audit_type": "comprehensive",
+  "content_analysis": {
+    "error": "name 'has_faq_schema' is not defined"
+  },
+  "metadata_validation": {
+    "error": "name 'has_faq_schema' is not defined"
+  },
+  "keyword_analysis": {
+    "file": "AUDITS\\vibe-engine.ai\\homepage.html",
+    "summary": {
+      "total_words": 929,
+      "unique_words": 245,
+      "primary_keywords": 10,
+      "semantic_keywords": 15,
+      "longtail_keywords": 10,
+      "question_keywords": 15,
+      "voice_search_questions": 13,
+      "cluster_count": 23
+    },
+    "primary_keywords": [
+      {
+        "keyword": "x27",
+        "type": "1-gram",
+        "frequency": 6,
+        "score": 6,
+        "density": 0.65
+      },
+      {
+        "keyword": "revenue",
+        "type": "1-gram",
+        "frequency": 5,
+        "score": 5,
+        "density": 0.54
+      },
+      {
+        "keyword": "see",
+        "type": "1-gram",
+        "frequency": 3,
+        "score": 3,
+        "density": 0.32
+      },
+      {
+        "keyword": "business",
+        "type": "1-gram",
+        "frequency": 3,
+        "score": 3,
+        "density": 0.32
+      },
+      {
+        "keyword": "vibe engine",
+        "type": "2-gram",
+        "frequency": 2,
+        "score": 3.0,
+        "density": 0.43
+      },
+      {
+        "keyword": "engine search",
+        "type": "2-gram",
+        "frequency": 2,
+        "score": 3.0,
+        "density": 0.43
+      },
+      {
+        "keyword": "search visibility",
+        "type": "2-gram",
+        "frequency": 2,
+        "score": 3.0,
+        "density": 0.43
+      },
+      {
+        "keyword": "visibility platform",
+        "type": "2-gram",
+        "frequency": 2,
+        "score": 3.0,
+        "density": 0.43
+      },
+      {
+        "keyword": "x27 see",
+        "type": "2-gram",
+        "frequency": 2,
+        "score": 3.0,
+        "density": 0.43
+      },
+      {
+        "keyword": "vibe",
+        "type": "1-gram",
+        "frequency": 2,
+        "score": 2,
+        "density": 0.22
+      }
+    ],
+    "semantic_keywords": [
+      {
+        "keyword": "channel",
+        "type": "1-gram",
+        "frequency": 10,
+        "context": "semantic",
+        "density": 1.08
+      },
+      {
+        "keyword": "seo",
+        "type": "1-gram",
+        "frequency": 10,
+        "context": "semantic",
+        "density": 1.08
+      },
+      {
+        "keyword": "agency",
+        "type": "1-gram",
+        "frequency": 10,
+        "context": "semantic",
+        "density": 1.08
+      },
+      {
+        "keyword": "businesses",
+        "type": "1-gram",
+        "frequency": 8,
+        "context": "semantic",
+        "density": 0.86
+      },
+      {
+        "keyword": "already",
+        "type": "1-gram",
+        "frequency": 8,
+        "context": "semantic",
+        "density": 0.86
+      },
+      {
+        "keyword": "presence",
+        "type": "1-gram",
+        "frequency": 8,
+        "context": "semantic",
+        "density": 0.86
+      },
+      {
+        "keyword": "actually",
+        "type": "1-gram",
+        "frequency": 7,
+        "context": "semantic",
+        "density": 0.75
+      },
+      {
+        "keyword": "data",
+        "type": "1-gram",
+        "frequency": 7,
+        "context": "semantic",
+        "density": 0.75
+      },
+      {
+        "keyword": "chatgpt",
+        "type": "1-gram",
+        "frequency": 6,
+        "context": "semantic",
+        "density": 0.65
+      },
+      {
+        "keyword": "every",
+        "type": "1-gram",
+        "frequency": 6,
+        "context": "semantic",
+        "density": 0.65
+      },
+      {
+        "keyword": "work",
+        "type": "1-gram",
+        "frequency": 6,
+        "context": "semantic",
+        "density": 0.65
+      },
+      {
+        "keyword": "built",
+        "type": "1-gram",
+        "frequency": 5,
+        "context": "semantic",
+        "density": 0.54
+      },
+      {
+        "keyword": "category",
+        "type": "1-gram",
+        "frequency": 5,
+        "context": "semantic",
+        "density": 0.54
+      },
+      {
+        "keyword": "tracking",
+        "type": "1-gram",
+        "frequency": 5,
+        "context": "semantic",
+        "density": 0.54
+      },
+      {
+        "keyword": "get",
+        "type": "1-gram",
+        "frequency": 5,
+        "context": "semantic",
+        "density": 0.54
+      }
+    ],
+    "longtail_keywords": [
+      {
+        "keyword": "get revenue snapshot",
+        "type": "3-gram",
+        "frequency": 3,
+        "length": "long-tail",
+        "density": 0.97
+      },
+      {
+        "keyword": "chatgpt perplexity gemini",
+        "type": "3-gram",
+        "frequency": 2,
+        "length": "long-tail",
+        "density": 0.65
+      },
+      {
+        "keyword": "intelligence audit talks",
+        "type": "3-gram",
+        "frequency": 2,
+        "length": "long-tail",
+        "density": 0.65
+      },
+      {
+        "keyword": "audit talks businesses",
+        "type": "3-gram",
+        "frequency": 2,
+        "length": "long-tail",
+        "density": 0.65
+      },
+      {
+        "keyword": "talks businesses category",
+        "type": "3-gram",
+        "frequency": 2,
+        "length": "long-tail",
+        "density": 0.65
+      },
+      {
+        "keyword": "businesses category showing",
+        "type": "3-gram",
+        "frequency": 2,
+        "length": "long-tail",
+        "density": 0.65
+      },
+      {
+        "keyword": "category showing missing",
+        "type": "3-gram",
+        "frequency": 2,
+        "length": "long-tail",
+        "density": 0.65
+      },
+      {
+        "keyword": "showing missing entirely",
+        "type": "3-gram",
+        "frequency": 2,
+        "length": "long-tail",
+        "density": 0.65
+      },
+      {
+        "keyword": "missing entirely competitor",
+        "type": "3-gram",
+        "frequency": 2,
+        "length": "long-tail",
+        "density": 0.65
+      },
+      {
+        "keyword": "entirely competitor getting",
+        "type": "3-gram",
+        "frequency": 2,
+        "length": "long-tail",
+        "density": 0.65
+      }
+    ],
+    "question_keywords": [
+      {
+        "question": "Where are you showing up",
+        "type": "natural",
+        "word_count": 5,
+        "voice_search_optimized": true
+      },
+      {
+        "question": "Where are you missing entirely",
+        "type": "natural",
+        "word_count": 5,
+        "voice_search_optimized": true
+      },
+      {
+        "question": "Where is a competitor getting recommended for work that should be yours",
+        "type": "natural",
+        "word_count": 12,
+        "voice_search_optimized": false
+      },
+      {
+        "question": "Where are you showing up",
+        "type": "natural",
+        "word_count": 5,
+        "voice_search_optimized": true
+      },
+      {
+        "question": "Where are you missing entirely",
+        "type": "natural",
+        "word_count": 5,
+        "voice_search_optimized": true
+      },
+      {
+        "question": "Where is a competitor getting recommended for work that should be yours",
+        "type": "natural",
+        "word_count": 12,
+        "voice_search_optimized": false
+      },
+      {
+        "question": "What was it worth",
+        "type": "natural",
+        "word_count": 4,
+        "voice_search_optimized": true
+      },
+      {
+        "question": "Which AI query generated it",
+        "type": "natural",
+        "word_count": 5,
+        "voice_search_optimized": true
+      },
+      {
+        "question": "Is AI search actually big enough to matter",
+        "type": "natural",
+        "word_count": 8,
+        "voice_search_optimized": true
+      },
+      {
+        "question": "How do you actually prove revenue came from AI",
+        "type": "natural",
+        "word_count": 9,
+        "voice_search_optimized": true
+      },
+      {
+        "question": "What results should I expect",
+        "type": "natural",
+        "word_count": 5,
+        "voice_search_optimized": true
+      },
+      {
+        "question": "Why can&#x27;t our SEO agency just handle this?",
+        "type": "heading",
+        "word_count": 8,
+        "voice_search_optimized": true
+      },
+      {
+        "question": "Is AI search actually big enough to matter?",
+        "type": "heading",
+        "word_count": 8,
+        "voice_search_optimized": true
+      },
+      {
+        "question": "How do you actually prove revenue came from AI?",
+        "type": "heading",
+        "word_count": 9,
+        "voice_search_optimized": true
+      },
+      {
+        "question": "What results should I expect?",
+        "type": "heading",
+        "word_count": 5,
+        "voice_search_optimized": true
+      }
+    ],
+    "recommendations": [
+      "Good FAQ coverage (15 questions found)"
+    ],
+    "keyword_clusters": [
+      {
+        "name": "businesses",
+        "topic": "businesses talks",
+        "keywords": [
+          "businesses",
+          "audit talks businesses",
+          "talks businesses category",
+          "businesses category showing"
+        ],
+        "size": 4
+      },
+      {
+        "name": "vibe engine",
+        "topic": "vibe engine",
+        "keywords": [
+          "vibe engine",
+          "engine search",
+          "vibe"
+        ],
+        "size": 3
+      },
+      {
+        "name": "showing missing entirely",
+        "topic": "entirely missing",
+        "keywords": [
+          "showing missing entirely",
+          "missing entirely competitor",
+          "entirely competitor getting"
+        ],
+        "size": 3
+      },
+      {
+        "name": "x27",
+        "topic": "x27 see",
+        "keywords": [
+          "x27",
+          "x27 see"
+        ],
+        "size": 2
+      },
+      {
+        "name": "revenue",
+        "topic": "revenue get",
+        "keywords": [
+          "revenue",
+          "get revenue snapshot"
+        ],
+        "size": 2
+      },
+      {
+        "name": "search visibility",
+        "topic": "visibility search",
+        "keywords": [
+          "search visibility",
+          "visibility platform"
+        ],
+        "size": 2
+      },
+      {
+        "name": "chatgpt",
+        "topic": "chatgpt perplexity",
+        "keywords": [
+          "chatgpt",
+          "chatgpt perplexity gemini"
+        ],
+        "size": 2
+      },
+      {
+        "name": "category",
+        "topic": "category showing",
+        "keywords": [
+          "category",
+          "category showing missing"
+        ],
+        "size": 2
+      },
+      {
+        "name": "see",
+        "topic": "see",
+        "keywords": [
+          "see"
+        ],
+        "size": 1
+      },
+      {
+        "name": "business",
+        "topic": "business",
+        "keywords": [
+          "business"
+        ],
+        "size": 1
+      },
+      {
+        "name": "channel",
+        "topic": "channel",
+        "keywords": [
+          "channel"
+        ],
+        "size": 1
+      },
+      {
+        "name": "seo",
+        "topic": "seo",
+        "keywords": [
+          "seo"
+        ],
+        "size": 1
+      },
+      {
+        "name": "agency",
+        "topic": "agency",
+        "keywords": [
+          "agency"
+        ],
+        "size": 1
+      },
+      {
+        "name": "already",
+        "topic": "already",
+        "keywords": [
+          "already"
+        ],
+        "size": 1
+      },
+      {
+        "name": "presence",
+        "topic": "presence",
+        "keywords": [
+          "presence"
+        ],
+        "size": 1
+      },
+      {
+        "name": "actually",
+        "topic": "actually",
+        "keywords": [
+          "actually"
+        ],
+        "size": 1
+      },
+      {
+        "name": "data",
+        "topic": "data",
+        "keywords": [
+          "data"
+        ],
+        "size": 1
+      },
+      {
+        "name": "every",
+        "topic": "every",
+        "keywords": [
+          "every"
+        ],
+        "size": 1
+      },
+      {
+        "name": "work",
+        "topic": "work",
+        "keywords": [
+          "work"
+        ],
+        "size": 1
+      },
+      {
+        "name": "built",
+        "topic": "built",
+        "keywords": [
+          "built"
+        ],
+        "size": 1
+      },
+      {
+        "name": "tracking",
+        "topic": "tracking",
+        "keywords": [
+          "tracking"
+        ],
+        "size": 1
+      },
+      {
+        "name": "get",
+        "topic": "get",
+        "keywords": [
+          "get"
+        ],
+        "size": 1
+      },
+      {
+        "name": "intelligence audit talks",
+        "topic": "intelligence audit",
+        "keywords": [
+          "intelligence audit talks"
+        ],
+        "size": 1
+      }
+    ],
+    "cluster_recommendations": [
+      "15 orphan keywords without related terms. Add supporting content for these topics.",
+      "Top topic clusters: businesses talks, vibe engine, entirely missing. Create pillar content for each cluster.",
+      "23 topic clusters detected. Consider consolidating into 5-7 main topic pillars for clearer site structure."
+    ]
+  },
+  "entity_analysis": {
+    "file": "AUDITS\\vibe-engine.ai\\homepage.html",
+    "summary": {
+      "total_persons": 1,
+      "total_organizations": 6,
+      "total_places": 0,
+      "total_relationships": 0,
+      "persons_with_credentials": 0,
+      "knowledge_graph_ready": true
+    },
+    "persons": [
+      {
+        "name": "tracking AI citations",
+        "full_name": "tracking AI citations",
+        "type": "person",
+        "context": "author"
+      }
+    ],
+    "organizations": [
+      {
+        "name": "our SEO agency",
+        "type": "organization",
+        "org_type": "agency",
+        "context": "named_organization"
+      },
+      {
+        "name": "We already have an SEO agency",
+        "type": "organization",
+        "org_type": "agency",
+        "context": "named_organization"
+      },
+      {
+        "name": "You already have an SEO agency",
+        "type": "organization",
+        "org_type": "agency",
+        "context": "named_organization"
+      },
+      {
+        "name": "show you what your SEO agency",
+        "type": "organization",
+        "org_type": "agency",
+        "context": "named_organization"
+      },
+      {
+        "name": "it to your team or agency",
+        "type": "organization",
+        "org_type": "agency",
+        "context": "named_organization"
+      },
+      {
+        "name": "to work with your SEO agency",
+        "type": "organization",
+        "org_type": "agency",
+        "context": "named_organization"
+      }
+    ],
+    "places": [],
+    "relationships": [],
+    "schema_recommendations": [
+      {
+        "schema_type": "Organization",
+        "entity": "our SEO agency",
+        "recommended_properties": [
+          "name",
+          "url",
+          "logo",
+          "description",
+          null,
+          "contactPoint",
+          "sameAs"
+        ]
+      },
+      {
+        "schema_type": "Person",
+        "entity": "tracking AI citations",
+        "recommended_properties": [
+          "name",
+          "url",
+          "image",
+          "jobTitle",
+          "worksFor"
+        ]
+      }
+    ],
+    "recommendations": [
+      "Add credentials to author name (MD, PhD, etc.) for 40% citation boost",
+      "✅ Found 6 organization entities"
+    ]
+  },
+  "overall_score": 68,
+  "grade": "C",
+  "grade_text": "Poor",
+  "aggregated_recommendations": {
+    "critical": [
+      "Add credentials to author name (MD, PhD, etc.) for 40% citation boost"
+    ],
+    "high_priority": [],
+    "medium_priority": [],
+    "low_priority": [
+      "Good FAQ coverage (15 questions found)"
+    ],
+    "successes": [
+      "✅ Found 6 organization entities"
+    ]
+  }
+}
